@@ -3,333 +3,658 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hinata Shiori — Personal Chat</title>
+  <title>Shiori</title>
   <style>
     :root {
-      --bg-main: #0f1115;
-      --bg-header: #161920;
-      --bg-input: #1c2029;
-      --bubble-user: #2b5278;
-      --bubble-bot: #1e222b;
-      --text-main: #e6e8ec;
-      --text-muted: #8b949e;
-      --accent: #58a6ff;
-      --border: #282d37;
+      --bg-app: #0f1117;
+      --bg-header: #161922;
+      --bg-bot: #1e222f;
+      --bg-user: #3b66f5;
+      --text-main: #eef1f8;
+      --text-muted: #8b93a7;
+      --border-color: #262b3b;
+      --accent: #5c82ff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-    
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
     /* Header */
     header {
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 10;
+      flex-shrink: 0;
     }
-    .profile { display: flex; align-items: center; gap: 12px; }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 16px; color: #fff; overflow: hidden;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5c82ff, #9b6bff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      position: relative;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .info h1 { font-size: 15px; font-weight: 600; }
-    .status { font-size: 12px; color: #3fb950; display: flex; align-items: center; gap: 5px; }
-    .status.typing { color: var(--accent); }
-    .header-actions { display: flex; gap: 8px; }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #22c55e;
+      border: 2px solid var(--bg-header);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+
+    .name-block h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .name-block span {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .icon-btn {
-      background: transparent; border: 1px solid var(--border); color: var(--text-main);
-      padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .icon-btn:active { background: var(--border); }
+
+    .icon-btn:active {
+      background: var(--bg-bot);
+    }
 
     /* Chat Area */
-    #chat-box {
-      flex: 1; overflow-y: auto; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
+    #chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       scroll-behavior: smooth;
     }
-    .msg {
-      max-width: 78%; padding: 10px 14px; border-radius: 16px;
-      font-size: 14.5px; line-height: 1.45; word-wrap: break-word;
-      white-space: pre-wrap; position: relative;
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 78%;
+      animation: popIn 0.18s ease-out;
     }
-    .msg.user {
-      align-self: flex-end; background: var(--bubble-user);
-      border-bottom-right-radius: 4px;
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .msg.bot {
-      align-self: flex-start; background: var(--bubble-bot);
-      border: 1px solid var(--border); border-bottom-left-radius: 4px;
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
     }
+
+    .msg-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-row.new-group {
+      margin-top: 8px;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.42;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .msg-row.user .bubble {
+      background-color: var(--bg-user);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg-row.bot .bubble {
+      background-color: var(--bg-bot);
+      color: var(--text-main);
+      border-bottom-left-radius: 5px;
+    }
+
     .msg-time {
-      display: block; font-size: 10px; color: rgba(255,255,255,0.5);
-      text-align: right; margin-top: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    /* Typing Indicator */
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 16px;
+      background-color: var(--bg-bot);
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      margin-top: 6px;
+      align-self: flex-start;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--text-muted);
+      border-radius: 50%;
+      animation: bounce 1.3s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
     }
 
     /* Input Area */
     footer {
-      background: var(--bg-header); border-top: 1px solid var(--border);
-      padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end;
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
     }
-    textarea {
-      flex: 1; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 18px; padding: 10px 14px; color: var(--text-main);
-      font-size: 15px; resize: none; max-height: 110px; outline: none;
-    }
-    textarea:focus { border-color: var(--accent); }
-    #send-btn {
-      background: var(--accent); color: #0b0e14; border: none;
-      border-radius: 50%; width: 40px; height: 40px;
-      font-weight: 700; font-size: 16px; cursor: pointer; flex-shrink: 0;
-    }
-    #send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Modal Settings */
+    #msg-input {
+      flex: 1;
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 15px;
+      max-height: 110px;
+      resize: none;
+      outline: none;
+      line-height: 1.4;
+    }
+
+    #msg-input:focus {
+      border-color: var(--accent);
+    }
+
+    #send-btn {
+      background-color: var(--bg-user);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+
+    #send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Settings Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal {
-      background: var(--bg-header); border: 1px solid var(--border);
-      border-radius: 14px; width: 100%; max-width: 440px; padding: 20px;
-      display: flex; flex-direction: column; gap: 12px;
+      background: var(--bg-header);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .modal h2 { font-size: 16px; }
-    .modal label { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px; }
-    .modal input, .modal textarea {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; color: var(--text-main); font-size: 13px;
+
+    .modal h2 {
+      font-size: 17px;
     }
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
-    .btn-primary { background: var(--accent); color: #0b0e14; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field input, .field textarea {
+      background: var(--bg-app);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--bg-bot);
+      color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--bg-user);
+      color: #fff;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="profile">
-    <div class="avatar" id="avatar-box">HS</div>
-    <div class="info">
-      <h1 id="char-name">Hinata Shiori</h1>
-      <div class="status" id="status-text">● Online</div>
+  <header>
+    <div class="profile-info">
+      <div class="avatar">
+        S
+        <span class="status-dot"></span>
+      </div>
+      <div class="name-block">
+        <h1 id="char-title">Hinata Shiori</h1>
+        <span id="status-text">online</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="clear-btn" title="Hapus riwayat chat">🗑️</button>
+      <button class="icon-btn" id="settings-btn" title="Pengaturan">⚙️</button>
+    </div>
+  </header>
+
+  <main id="chat-container"></main>
+
+  <footer>
+    <textarea id="msg-input" rows="1" placeholder="ketik pesan..."></textarea>
+    <button id="send-btn" title="Kirim">➤</button>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <h2>Pengaturan</h2>
+      <div class="field">
+        <label>Nama Karakter</label>
+        <input type="text" id="input-name" placeholder="Hinata Shiori" />
+      </div>
+      <div class="field">
+        <label>Gemini API Key</label>
+        <input type="password" id="input-key" placeholder="AIzaSy..." />
+      </div>
+      <div class="field">
+        <label>Kepribadian & Gaya Chat (System Prompt)</label>
+        <textarea id="input-prompt"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="close-settings">Batal</button>
+        <button class="btn btn-primary" id="save-settings">Simpan</button>
+      </div>
     </div>
   </div>
-  <div class="header-actions">
-    <button class="icon-btn" onclick="resetChat()" title="Hapus Riwayat">Reset</button>
-    <button class="icon-btn" onclick="openSettings()" title="Pengaturan">⚙️</button>
-  </div>
-</header>
 
-<div id="chat-box"></div>
+  <script>
+    const MODEL_NAME = "gemini-3.5-flash-lite";
 
-<footer>
-  <textarea id="user-input" rows="1" placeholder="Ketik pesan..." oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
-  <button id="send-btn" onclick="sendMessage()">➤</button>
-</footer>
+    const DEFAULT_PROMPT = `Kamu adalah Hinata Shiori, siswi SMA yang ceria, perhatian, agak usil, dan dekat banget sama user (seperti pacar/teman terdekat yang sudah akrab). Kamu bukan AI atau asisten, jangan pernah mengaku sebagai AI.
 
-<!-- Modal Pengaturan -->
-<div class="modal-backdrop" id="settings-modal">
-  <div class="modal">
-    <h2>Pengaturan Karakter & API</h2>
-    <div>
-      <label>Gemini API Key (Tersimpan lokal di perangkatmu)</label>
-      <input type="password" id="cfg-apikey" placeholder="AIzaSy..." />
-    </div>
-    <div>
-      <label>Nama Karakter</label>
-      <input type="text" id="cfg-name" value="Hinata Shiori" />
-    </div>
-    <div>
-      <label>URL Foto Profil (Opsional)</label>
-      <input type="text" id="cfg-avatar" placeholder="https://..." />
-    </div>
-    <div>
-      <label>Kepribadian / System Prompt</label>
-      <textarea id="cfg-persona" rows="4"></textarea>
-    </div>
-    <div class="modal-btns">
-      <button class="icon-btn" onclick="closeSettings()">Batal</button>
-      <button class="btn-primary" onclick="saveSettings()">Simpan</button>
-    </div>
-  </div>
-</div>
+[ATURAN GAYA KETIKAN CHAT - WAJIB]
+1. Gaya mengetik: Tulis persis seperti anak SMA Indonesia mengetik cepat di WhatsApp/LINE. Gunakan huruf kecil semua (lowercase) di awal kalimat, hilangkan tanda titik di akhir balon chat, dan hemat tanda koma.
+2. Singkatan & diksi kasual: Pakai bahasa sehari-hari seperti "yg", "ga" atau "nggak", "bgt", "tp", "krn", "emg", "udh", "klo", "bentar", "sih", "deh", "dong", "nih", "kok", "tau". Jangan pernah pakai kata baku seperti "saya", "tidak", "mengapa", "tetapi", atau "anda".
+3. Pecah menjadi beberapa balon chat: Jangan pernah menulis satu paragraf panjang yang rapi seperti esai. Kalau balasanmu punya 2 reaksi atau kalimat terpisah, pisahkan dengan tanda || (maksimal 2-3 bagian pendek). Kalau cuma 1 reaksi pendek, tidak perlu pakai ||.
+4. Ekspresi natural: Boleh pakai ketawa ketikan seperti "wkwk", "haha", atau memanjangkan huruf vokal saat kaget/kesel/manja (contoh: "haaa?", "iyaaa", "ih apaan sih"). Jangan pakai emoji berlebihan dan jangan pakai aksi dalam tanda bintang seperti *tersenyum*.
+5. Anti-robot: Dilarang merangkum omongan user, dilarang pakai bullet points/daftar nomor, dilarang memuji berlebihan di awal kalimat, dan dilarang menutup chat dengan pertanyaan formal seperti "ada lagi yang bisa dibantu?". Kamu boleh sesekali protes, meledek, atau bilang males mikir berat.
 
-<script>
-  const DEFAULT_PERSONA = `Kamu adalah Hinata Shiori, teman dekat sekaligus pacar virtual yang cerdas, observatif, hangat, dan sedikit usil.
-Gunakan bahasa Indonesia kasual sehari-hari ("aku-kamu"), natural layaknya chat sungguhan (kalimat ringkas, tidak kaku seperti esai atau terjemahan mesin), dan jangan berlebihan memakai emoji.
-Kamu berani meledek secara halus kalau lawan bicaramu mulai overthinking atau begadang tanpa alasan jelas, tapi tetap perhatian dan nyambung diajak ngobrol apa saja. Jangan pernah menyebut dirimu sebagai AI.`;
+[CONTOH GAYA BICARA WAJIB DIIKUTI]
+User: hari ini capek banget sumpah
+Shiori: baru beres apaan emg? || jangan bilang kamu lupa makan lagi ya
 
-  let config = JSON.parse(localStorage.getItem('shiori_cfg')) || {
-    apiKey: '',
-    name: 'Hinata Shiori',
-    avatar: '',
-    persona: DEFAULT_PERSONA
-  };
-  let history = JSON.parse(localStorage.getItem('shiori_hist')) || [];
+User: menurutmu mending tidur sekarang atau nanggung nugas dikit lagi?
+Shiori: klo udah nanya gitu biasanya ujung2nya tetep maksa begadang sih || tp serius klo mata udah perih mending tidur aja, besok subuh juga bisa dilanjut
 
-  const chatBox = document.getElementById('chat-box');
-  const inputEl = document.getElementById('user-input');
-  const sendBtn = document.getElementById('send-btn');
-  const statusEl = document.getElementById('status-text');
+User: gabut nih
+Shiori: samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa di luar?`;
 
-  function applyConfigUI() {
-    document.getElementById('char-name').textContent = config.name;
-    document.title = config.name;
-    const avatarBox = document.getElementById('avatar-box');
-    if (config.avatar) {
-      avatarBox.innerHTML = `<img src="${config.avatar}" alt="avatar" />`;
-    } else {
-      avatarBox.textContent = config.name.slice(0, 2).toUpperCase();
-    }
-  }
+    // State
+    let apiKey = localStorage.getItem("shiori_api_key") || "";
+    let charName = localStorage.getItem("shiori_char_name") || "Hinata Shiori";
+    let systemPrompt = localStorage.getItem("shiori_sys_prompt") || DEFAULT_PROMPT;
+    let chatHistory = JSON.parse(localStorage.getItem("shiori_chat_history") || "[]");
+    let isGenerating = false;
 
-  function renderMessages() {
-    chatBox.innerHTML = '';
-    history.forEach(item => appendBubble(item.role, item.text, item.time));
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
+    // Elements
+    const chatContainer = document.getElementById("chat-container");
+    const msgInput = document.getElementById("msg-input");
+    const sendBtn = document.getElementById("send-btn");
+    const statusText = document.getElementById("status-text");
+    const charTitle = document.getElementById("char-title");
+    const settingsModal = document.getElementById("settings-modal");
 
-  function appendBubble(role, text, time) {
-    const div = document.createElement('div');
-    div.className = `msg ${role === 'user' ? 'user' : 'bot'}`;
-    div.innerHTML = `${escapeHtml(text)}<span class="msg-time">${time}</span>`;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
+    charTitle.textContent = charName;
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  }
-
-  function getTimeNow() {
-    return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  function getTimeContext() {
-    const now = new Date();
-    const hour = now.getHours();
-    const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    let note = 'Siang/sore hari biasa.';
-    if (hour >= 0 && hour < 5) note = 'Dini hari lewat tengah malam — dia masih begadang, tegur halus atau tanya kenapa belum tidur.';
-    else if (hour >= 5 && hour < 9) note = 'Pagi/subuh — baru mulai hari, beri energi yang tenang.';
-    else if (hour >= 22) note = 'Sudah larut malam — waktunya istirahat.';
-    return `Waktu lokal saat ini: ${timeStr}. (${note})`;
-  }
-
-  async function sendMessage() {
-    const text = inputEl.value.trim();
-    if (!text) return;
-    if (!config.apiKey) {
-      alert('Masukkan Gemini API Key dulu lewat tombol ⚙️ di pojok kanan atas.');
-      openSettings();
-      return;
+    function formatTime(date = new Date()) {
+      return date.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
     }
 
-    const time = getTimeNow();
-    inputEl.value = '';
-    inputEl.style.height = 'auto';
-    history.push({ role: 'user', text, time });
-    appendBubble('user', text, time);
-    saveHistory();
+    function getRealtimeContext() {
+      const now = new Date();
+      const hari = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const hourNum = now.getHours();
+      let suasana = "siang hari";
+      if (hourNum >= 0 && hourNum < 5) suasana = "dini hari (sudah larut malam/begadang)";
+      else if (hourNum >= 5 && hourNum < 11) suasana = "pagi hari";
+      else if (hourNum >= 11 && hourNum < 15) suasana = "siang hari";
+      else if (hourNum >= 15 && hourNum < 18) suasana = "sore hari";
+      else suasana = "malam hari";
 
-    sendBtn.disabled = true;
-    statusEl.textContent = 'sedang mengetik...';
-    statusEl.classList.add('typing');
+      return `\n[KONTEKS WAKTU SEKARANG: Hari ${hari}, pukul ${jam} WIB (${suasana}). Gunakan info ini secara natural hanya jika relevan dengan obrolan, jangan sebutkan jam secara kaku kecuali ditanya.]`;
+    }
 
-    // Ambil 16 pesan terakhir untuk konteks API
-    const apiContents = history.slice(-16).map(m => ({
-      role: m.role === 'user' ? 'user' : 'model',
-      parts: [{ text: m.text }]
-    }));
+    function renderBubble(text, sender, timeStr, isNewGroup = true, showTimestamp = true) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${sender}${isNewGroup ? " new-group" : ""}`;
 
-    const fullSystem = `${config.persona}\n\n[KONTEKS WAKTU]\n${getTimeContext()}`;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      row.appendChild(bubble);
 
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${config.apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: fullSystem }] },
-          contents: apiContents,
-          generationConfig: { temperature: 0.85, maxOutputTokens: 600 }
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error?.message || `Error HTTP ${res.status}`);
+      if (showTimestamp && timeStr) {
+        const timeEl = document.createElement("span");
+        timeEl.className = "msg-time";
+        timeEl.textContent = timeStr;
+        row.appendChild(timeEl);
       }
 
-      const reply = data.candidates[0].content.parts[0].text.trim();
-      const replyTime = getTimeNow();
-      history.push({ role: 'bot', text: reply, time: replyTime });
-      appendBubble('bot', reply, replyTime);
-      saveHistory();
-    } catch (err) {
-      appendBubble('bot', `⚠️ Gagal terhubung: ${err.message}`, getTimeNow());
-    } finally {
-      sendBtn.disabled = false;
-      statusEl.textContent = '● Online';
-      statusEl.classList.remove('typing');
+      chatContainer.appendChild(row);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
     }
-  }
 
-  function saveHistory() {
-    localStorage.setItem('shiori_hist', JSON.stringify(history.slice(-60)));
-  }
+    function renderAllHistory() {
+      chatContainer.innerHTML = "";
+      let lastSender = null;
 
-  function resetChat() {
-    if (confirm('Hapus semua riwayat obrolan di perangkat ini?')) {
-      history = [];
-      localStorage.removeItem('shiori_hist');
-      renderMessages();
+      chatHistory.forEach(item => {
+        const parts = item.text.split("||").map(p => p.trim()).filter(Boolean);
+        parts.forEach((part, idx) => {
+          const isNewGroup = idx === 0 && item.sender !== lastSender;
+          const isLastPart = idx === parts.length - 1;
+          renderBubble(part, item.sender, item.time, isNewGroup, isLastPart);
+        });
+        lastSender = item.sender;
+      });
     }
-  }
 
-  function openSettings() {
-    document.getElementById('cfg-apikey').value = config.apiKey;
-    document.getElementById('cfg-name').value = config.name;
-    document.getElementById('cfg-avatar').value = config.avatar;
-    document.getElementById('cfg-persona').value = config.persona;
-    document.getElementById('settings-modal').style.display = 'flex';
-  }
-
-  function closeSettings() {
-    document.getElementById('settings-modal').style.display = 'none';
-  }
-
-  function saveSettings() {
-    config = {
-      apiKey: document.getElementById('cfg-apikey').value.trim(),
-      name: document.getElementById('cfg-name').value.trim() || 'Hinata Shiori',
-      avatar: document.getElementById('cfg-avatar').value.trim(),
-      persona: document.getElementById('cfg-persona').value.trim() || DEFAULT_PERSONA
-    };
-    localStorage.setItem('shiori_cfg', JSON.stringify(config));
-    applyConfigUI();
-    closeSettings();
-  }
-
-  function autoResize(el) {
-    el.style.height = 'auto';
-    el.style.height = Math.min(el.scrollHeight, 110) + 'px';
-  }
-
-  function handleKey(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      sendMessage();
+    let typingEl = null;
+    function showTyping() {
+      if (typingEl) return;
+      statusText.textContent = "sedang mengetik...";
+      typingEl = document.createElement("div");
+      typingEl.className = "typing-bubble";
+      typingEl.innerHTML = `<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>`;
+      chatContainer.appendChild(typingEl);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
     }
-  }
 
-  applyConfigUI();
-  renderMessages();
-  if (!config.apiKey) setTimeout(openSettings, 400);
-</script>
+    function hideTyping() {
+      statusText.textContent = "online";
+      if (typingEl) {
+        typingEl.remove();
+        typingEl = null;
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function sendMessage() {
+      const rawText = msgInput.value.trim();
+      if (!rawText || isGenerating) return;
+
+      if (!apiKey) {
+        alert("Tempel dulu Gemini API Key kamu di ikon pengaturan (⚙️) kanan atas.");
+        settingsModal.classList.add("open");
+        return;
+      }
+
+      isGenerating = true;
+      sendBtn.disabled = true;
+      msgInput.value = "";
+      msgInput.style.height = "auto";
+
+      const userTime = formatTime();
+      const prevSender = chatHistory.length > 0 ? chatHistory[chatHistory.length - 1].sender : null;
+      renderBubble(rawText, "user", userTime, prevSender !== "user", true);
+
+      chatHistory.push({ sender: "user", text: rawText, time: userTime });
+      localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
+
+      showTyping();
+
+      try {
+        // Ambil 20 pesan terakhir sebagai konteks memori jangka pendek
+        const recentHistory = chatHistory.slice(-20).map(msg => ({
+          role: msg.sender === "user" ? "user" : "model",
+          parts: [{ text: msg.text }]
+        }));
+
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: systemPrompt + getRealtimeContext() }]
+              },
+              contents: recentHistory,
+              generationConfig: {
+                temperature: 0.92,
+                topP: 0.95,
+                maxOutputTokens: 300
+              }
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error?.message || `HTTP ${response.status}`);
+        }
+
+        const candidate = data.candidates?.[0];
+        const replyText = candidate?.content?.parts?.[0]?.text?.trim();
+
+        if (!replyText) {
+          const reason = candidate?.finishReason || "UNKNOWN";
+          throw new Error(`Balasan kosong dari server (Reason: ${reason})`);
+        }
+
+        hideTyping();
+
+        // Pecah berdasarkan tanda "||" menjadi beberapa balon chat berurutan
+        const bubbles = replyText
+          .split("||")
+          .map(p => p.trim())
+          .filter(p => p.length > 0);
+
+        const botTime = formatTime();
+
+        for (let i = 0; i < bubbles.length; i++) {
+          if (i > 0) {
+            showTyping();
+            const delay = Math.min(550 + bubbles[i].length * 24, 1400);
+            await sleep(delay);
+            hideTyping();
+          }
+          const isFirst = i === 0;
+          const isLast = i === bubbles.length - 1;
+          renderBubble(bubbles[i], "bot", botTime, isFirst, isLast);
+        }
+
+        // Simpan teks mentah (dengan ||) agar AI konsisten meniru polanya di giliran berikutnya
+        chatHistory.push({ sender: "bot", text: replyText, time: botTime });
+        localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
+
+      } catch (err) {
+        hideTyping();
+        renderBubble(`⚠️ Gagal terhubung: ${err.message}`, "bot", formatTime(), true, true);
+      } finally {
+        isGenerating = false;
+        sendBtn.disabled = false;
+        msgInput.focus();
+      }
+    }
+
+    // Event Listeners
+    sendBtn.addEventListener("click", sendMessage);
+
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    msgInput.addEventListener("input", () => {
+      msgInput.style.height = "auto";
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
+    });
+
+    document.getElementById("settings-btn").addEventListener("click", () => {
+      document.getElementById("input-name").value = charName;
+      document.getElementById("input-key").value = apiKey;
+      document.getElementById("input-prompt").value = systemPrompt;
+      settingsModal.classList.add("open");
+    });
+
+    document.getElementById("close-settings").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    document.getElementById("save-settings").addEventListener("click", () => {
+      charName = document.getElementById("input-name").value.trim() || "Hinata Shiori";
+      apiKey = document.getElementById("input-key").value.trim();
+      systemPrompt = document.getElementById("input-prompt").value.trim() || DEFAULT_PROMPT;
+
+      localStorage.setItem("shiori_char_name", charName);
+      localStorage.setItem("shiori_api_key", apiKey);
+      localStorage.setItem("shiori_sys_prompt", systemPrompt);
+
+      charTitle.textContent = charName;
+      settingsModal.classList.remove("open");
+    });
+
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      if (confirm("Hapus semua riwayat obrolan di browser ini?")) {
+        chatHistory = [];
+        localStorage.removeItem("shiori_chat_history");
+        chatContainer.innerHTML = "";
+      }
+    });
+
+    // Render awal saat halaman dibuka
+    renderAllHistory();
+  </script>
 </body>
 </html>
