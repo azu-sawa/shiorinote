@@ -44,35 +44,37 @@
     header {
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border-color);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      gap: 8px;
-      z-index: 10;
+      gap: 6px;
+      z-index: 15;
     }
 
     .profile-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
+      flex: 1;
     }
 
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, #5c82ff, #c084fc);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       position: relative;
       flex-shrink: 0;
       background-size: cover;
       background-position: center;
+      transition: background-image 0.25s ease;
     }
 
     .status-dot {
@@ -93,11 +95,11 @@
     .name-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .name-block h1 {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -106,17 +108,18 @@
 
     .affinity-badge {
       font-size: 10px;
-      background: rgba(244, 114, 182, 0.15);
+      background: rgba(244, 114, 182, 0.16);
       color: var(--pink-accent);
-      border: 1px solid rgba(244, 114, 182, 0.35);
+      border: 1px solid rgba(244, 114, 182, 0.38);
       padding: 1px 6px;
       border-radius: 99px;
       font-weight: 600;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .name-block span.sub-status {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       display: block;
       margin-top: 2px;
@@ -127,19 +130,20 @@
 
     .header-actions {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .icon-btn {
       background: transparent;
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -150,6 +154,16 @@
       background: var(--bg-bot);
     }
 
+    .icon-btn.active-pill {
+      width: auto;
+      padding: 0 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
     .icon-btn.syncing {
       animation: spin 1s linear infinite;
     }
@@ -158,10 +172,42 @@
       100% { transform: rotate(360deg); }
     }
 
+    /* Search Bar Overlay */
+    #search-bar {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 12px;
+      display: none;
+      gap: 8px;
+      align-items: center;
+      z-index: 14;
+    }
+
+    #search-bar.open {
+      display: flex;
+    }
+
+    #search-input {
+      flex: 1;
+      background: var(--bg-app);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #search-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     /* Toast */
     #toast {
       position: fixed;
-      top: 66px;
+      top: 62px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: #232838;
@@ -201,7 +247,7 @@
 
     .date-divider {
       align-self: center;
-      background: rgba(22, 25, 34, 0.85);
+      background: rgba(22, 25, 34, 0.88);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
       font-size: 11px;
@@ -218,6 +264,10 @@
       animation: popIn 0.18s ease-out;
       position: relative;
       cursor: pointer;
+    }
+
+    .msg-row.highlight-match .bubble {
+      outline: 2px solid #fbbf24;
     }
 
     @keyframes popIn {
@@ -261,6 +311,15 @@
       color: var(--text-main);
       border-bottom-left-radius: 5px;
       backdrop-filter: blur(4px);
+    }
+
+    /* Sticker Bubble */
+    .bubble.sticker-mode {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      padding: 2px 4px;
+      font-size: 46px;
+      line-height: 1.1;
     }
 
     /* Quoted Reply inside Bubble */
@@ -314,13 +373,8 @@
       z-index: 2;
     }
 
-    .msg-row.user .reaction-pill {
-      left: 8px;
-    }
-
-    .msg-row.bot .reaction-pill {
-      right: 8px;
-    }
+    .msg-row.user .reaction-pill { left: 8px; }
+    .msg-row.bot .reaction-pill { right: 8px; }
 
     .msg-meta {
       display: flex;
@@ -376,6 +430,46 @@
       30% { transform: translateY(-4px); opacity: 1; }
     }
 
+    /* Sticker Drawer */
+    #sticker-drawer {
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 12px;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    #sticker-drawer.open {
+      display: grid;
+    }
+
+    .sticker-item {
+      background: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .sticker-item:active {
+      transform: scale(0.95);
+    }
+
+    .sticker-item span.st-emoji {
+      font-size: 26px;
+    }
+
+    .sticker-item span.st-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
     /* Reply & Image Preview Bar */
     #preview-bar {
       background-color: var(--bg-header);
@@ -410,23 +504,9 @@
       display: none;
     }
 
-    .preview-texts {
-      min-width: 0;
-    }
-
-    .preview-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .preview-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .preview-texts { min-width: 0; }
+    .preview-title { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .preview-sub { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #cancel-preview {
       background: transparent;
@@ -441,26 +521,26 @@
     footer {
       background-color: var(--bg-header);
       border-top: 1px solid var(--border-color);
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       align-items: flex-end;
       flex-shrink: 0;
     }
 
-    #attach-btn {
+    .round-tool-btn {
       background: var(--bg-app);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     #msg-input {
@@ -469,7 +549,7 @@
       border: 1px solid var(--border-color);
       color: var(--text-main);
       border-radius: 20px;
-      padding: 10px 15px;
+      padding: 9px 14px;
       font-size: 15px;
       max-height: 110px;
       resize: none;
@@ -485,15 +565,15 @@
       background-color: var(--bg-user);
       color: #fff;
       border: none;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     #send-btn:disabled {
@@ -514,9 +594,7 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.55);
     }
 
-    #reaction-picker.open {
-      display: flex;
-    }
+    #reaction-picker.open { display: flex; }
 
     .react-opt {
       font-size: 20px;
@@ -526,11 +604,9 @@
       transition: transform 0.12s;
     }
 
-    .react-opt:active {
-      transform: scale(1.25);
-    }
+    .react-opt:active { transform: scale(1.25); }
 
-    /* Settings Modal */
+    /* Modals (Settings & Profile Card) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -542,9 +618,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--bg-header);
@@ -560,8 +634,45 @@
       gap: 13px;
     }
 
-    .modal h2 {
-      font-size: 17px;
+    .modal h2 { font-size: 17px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--pink-accent);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .docs-preview-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
     }
 
     .field {
@@ -593,15 +704,18 @@
     }
 
     .field textarea {
-      min-height: 145px;
+      min-height: 140px;
       resize: vertical;
       line-height: 1.45;
     }
 
-    .backup-row {
-      display: flex;
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+
+    .backup-row { display: flex; gap: 8px; }
 
     .modal-actions {
       display: flex;
@@ -642,18 +756,27 @@
       <div class="name-block">
         <div class="name-row">
           <h1 id="char-title">Hinata Shiori</h1>
-          <span class="affinity-badge" id="affinity-badge">Lv.1 · 0</span>
+          <span class="affinity-badge" id="affinity-badge" title="Ketuk untuk kartu profil & catatan Docs">Lv.1 · 0</span>
         </div>
         <span class="sub-status" id="status-text">online</span>
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" id="sync-docs-btn" title="Tarik memori dari Google Docs">🔄</button>
-      <button class="icon-btn" id="memorize-btn" title="Simpan rangkuman chat ke Google Docs">🧠</button>
-      <button class="icon-btn" id="clear-btn" title="Hapus riwayat chat">🗑️</button>
+      <button class="icon-btn" id="pomodoro-btn" title="Timer Fokus Belajar 25 Menit">⏱️</button>
+      <button class="icon-btn" id="search-btn" title="Cari Riwayat Chat">🔍</button>
+      <button class="icon-btn" id="sound-btn" title="Efek Suara Chat">🔊</button>
+      <button class="icon-btn" id="sync-docs-btn" title="Tarik Memori Google Docs">🔄</button>
+      <button class="icon-btn" id="memorize-btn" title="Simpan Rangkuman ke Docs">🧠</button>
       <button class="icon-btn" id="settings-btn" title="Pengaturan">⚙️</button>
     </div>
   </header>
+
+  <!-- Search Bar -->
+  <div id="search-bar">
+    <input type="text" id="search-input" placeholder="Cari kata di riwayat chat..." />
+    <span id="search-count">0 hasil</span>
+    <button class="icon-btn" id="close-search-btn" style="width:28px;height:28px">✕</button>
+  </div>
 
   <div id="toast">Notifikasi</div>
   <main id="chat-container"></main>
@@ -666,6 +789,18 @@
     <button class="react-opt" data-emoji="🥺">🥺</button>
     <button class="react-opt" data-emoji="👍">👍</button>
     <button class="react-opt" data-emoji="❌">❌</button>
+  </div>
+
+  <!-- Sticker Drawer -->
+  <div id="sticker-drawer">
+    <button class="sticker-item" data-sticker="🌸" data-desc="nyengir manis"><span class="st-emoji">🌸</span><span class="st-label">senyum</span></button>
+    <button class="sticker-item" data-sticker="😤" data-desc="ngambek lucu"><span class="st-emoji">😤</span><span class="st-label">hmph!</span></button>
+    <button class="sticker-item" data-sticker="🤣" data-desc="ngakak guling-guling"><span class="st-emoji">🤣</span><span class="st-label">ngakak</span></button>
+    <button class="sticker-item" data-sticker="🥺" data-desc="muka melas minta perhatian"><span class="st-emoji">🥺</span><span class="st-label">plisss</span></button>
+    <button class="sticker-item" data-sticker="🥱" data-desc="ngantuk berat"><span class="st-emoji">🥱</span><span class="st-label">ngantuk</span></button>
+    <button class="sticker-item" data-sticker="🔥" data-desc="semangat membara"><span class="st-emoji">🔥</span><span class="st-label">gas!</span></button>
+    <button class="sticker-item" data-sticker="pats" data-emoji-render="🫳" data-desc="tepuk-tepuk kepala"><span class="st-emoji">🫳</span><span class="st-label">puk-puk</span></button>
+    <button class="sticker-item" data-sticker="🫶" data-desc="kasih simbol hati"><span class="st-emoji">🫶</span><span class="st-label">luv</span></button>
   </div>
 
   <!-- Reply / Photo Preview Bar -->
@@ -681,11 +816,45 @@
   </div>
 
   <footer>
-    <button id="attach-btn" title="Kirim foto">📷</button>
+    <button class="round-tool-btn" id="attach-btn" title="Kirim foto">📷</button>
+    <button class="round-tool-btn" id="sticker-btn" title="Kirim stiker">😊</button>
     <input type="file" id="photo-input" accept="image/*" style="display:none" />
-    <textarea id="msg-input" rows="1" placeholder="ketik pesan..."></textarea>
+    <textarea id="msg-input" rows="1" placeholder="ketik pesan... (atau /suit, /tebak)"></textarea>
     <button id="send-btn" title="Kirim">➤</button>
   </footer>
+
+  <!-- Profile & Docs Drawer Modal -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal">
+      <h2 id="profile-modal-title">Kartu Kedekatan · Hinata Shiori</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-level">Lv.1</div>
+          <div class="stat-lbl">Level</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-points">0</div>
+          <div class="stat-lbl">Poin Afeksi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-streak">1 Hari</div>
+          <div class="stat-lbl">Streak Chat</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Ingatan Aktif dari Google Docs</label>
+        <div class="docs-preview-box" id="docs-preview-content">Belum ada catatan dari Google Docs.</div>
+      </div>
+      <div class="field">
+        <label>Perintah Mini-Game Cepat di Chat</label>
+        <small>Ketik <b>/suit</b> untuk main batu-gunting-kertas, atau <b>/tebak</b> untuk main tebak angka 1–10 bareng Shiori.</small>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="clear-from-profile" style="margin-right:auto;color:#f87171">🗑️ Hapus Chat</button>
+        <button class="btn btn-primary" id="close-profile">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settings-modal">
@@ -706,11 +875,18 @@
       <div class="field">
         <label>URL Google Apps Script (Jembatan Google Docs)</label>
         <input type="url" id="input-docs-url" placeholder="https://script.google.com/macros/s/.../exec" />
-        <small>Otomatis membaca ingatan jangka panjang dari Docs & merangkum obrolan secara berkala (tiap 16 pesan) maupun manual lewat tombol 🧠.</small>
       </div>
       <div class="field">
-        <label>URL Gambar Profil / Avatar (Opsional)</label>
-        <input type="url" id="input-avatar-url" placeholder="https://... (kosongkan untuk emoji ekspresi)" />
+        <label>Avatar Ekspresi Per-Mood (Opsional - Isi URL Gambar)</label>
+        <div class="mood-grid">
+          <input type="url" id="input-av-default" placeholder="Default / Neutral URL" />
+          <input type="url" id="input-av-happy" placeholder="Happy [happy] URL" />
+          <input type="url" id="input-av-tease" placeholder="Usil [tease] URL" />
+          <input type="url" id="input-av-care" placeholder="Perhatian [care] URL" />
+          <input type="url" id="input-av-shy" placeholder="Salting [shy] URL" />
+          <input type="url" id="input-av-sleepy" placeholder="Ngantuk [sleepy] URL" />
+        </div>
+        <small>Kosongkan jika ingin memakai avatar emoji ekspresi otomatis.</small>
       </div>
       <div class="field">
         <label>URL Wallpaper Ruang Chat (Opsional)</label>
@@ -748,7 +924,7 @@
 5. Tag Mood & Reaksi tersembunyi:
    - Di bagian PALING AWAL balasanmu, selipkan tepat satu tag mood: [happy], [tease], [care], [shy], [sleepy], atau [neutral].
    - Jika pesan user sangat lucu, manis, atau mengejutkan, kamu BOLEH menambahkan tag reaksi emoji pada pesan user dengan format [react:❤️] atau [react:😂] atau [react:😮] tepat setelah tag mood.
-   - Contoh: "[tease][react:😂] dih pede bgt || emg yakin bisa?"
+   - Jika sangat cocok mengirim stiker reaksi besar di akhir balasan, kamu boleh menambah [sticker:🌸] atau [sticker:🤣] atau [sticker:😤] atau [sticker:🥺] di paling akhir.
 6. Anti-robot: Dilarang merangkum omongan user, dilarang pakai bullet points/daftar nomor, dilarang memuji berlebihan di awal kalimat, dan dilarang menutup chat dengan pertanyaan formal.
 
 [CONTOH GAYA BICARA WAJIB DIIKUTI]
@@ -767,12 +943,37 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
     let charName = localStorage.getItem("shiori_char_name") || "Hinata Shiori";
     let docsUrl = localStorage.getItem("shiori_docs_url") || "";
     let docsMemory = localStorage.getItem("shiori_docs_cache") || "";
-    let avatarUrl = localStorage.getItem("shiori_avatar_url") || "";
     let wallpaperUrl = localStorage.getItem("shiori_wallpaper_url") || "";
     let systemPrompt = localStorage.getItem("shiori_sys_prompt") || DEFAULT_PROMPT;
     let chatHistory = JSON.parse(localStorage.getItem("shiori_chat_history") || "[]");
     let affinityPoints = parseInt(localStorage.getItem("shiori_affinity") || "0", 10);
     let msgsSinceLastAutoSave = parseInt(localStorage.getItem("shiori_autosave_counter") || "0", 10);
+    let soundEnabled = localStorage.getItem("shiori_sound") !== "false";
+
+    // Mood Avatars (kompatibel dengan shiori_avatar_url lama)
+    const legacyAvatar = localStorage.getItem("shiori_avatar_url") || "";
+    let moodAvatars = JSON.parse(localStorage.getItem("shiori_mood_avatars") || "null") || {
+      neutral: legacyAvatar,
+      happy: "",
+      tease: "",
+      care: "",
+      shy: "",
+      sleepy: ""
+    };
+
+    // Streak Tracking
+    let streakData = JSON.parse(localStorage.getItem("shiori_streak") || '{"count":1,"lastDate":""}');
+
+    // Mini-game state
+    let activeGame = null; // { type: 'suit' | 'tebak', target?: number }
+
+    // Pomodoro state
+    let pomodoroSecondsLeft = 0;
+    let pomodoroInterval = null;
+
+    // Idle Initiative state
+    let lastInteractionTime = Date.now();
+    let hasSentIdlePingThisSession = false;
 
     let isGenerating = false;
     let activeReplyQuote = null;
@@ -791,23 +992,76 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
     const avatarEmoji = document.getElementById("avatar-emoji");
     const affinityBadge = document.getElementById("affinity-badge");
     const settingsModal = document.getElementById("settings-modal");
+    const profileModal = document.getElementById("profile-modal");
     const toastEl = document.getElementById("toast");
     const previewBar = document.getElementById("preview-bar");
     const previewThumb = document.getElementById("preview-thumb");
     const previewTitle = document.getElementById("preview-title");
     const previewSub = document.getElementById("preview-sub");
     const reactionPicker = document.getElementById("reaction-picker");
+    const stickerDrawer = document.getElementById("sticker-drawer");
+    const soundBtn = document.getElementById("sound-btn");
+    const pomodoroBtn = document.getElementById("pomodoro-btn");
+
+    // Web Audio API Lightweight SFX
+    let audioCtx = null;
+    function playSFX(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "send") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === "receive") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      } catch {}
+    }
+
+    function updateSoundUI() {
+      soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("shiori_sound", soundEnabled.toString());
+      updateSoundUI();
+      showToast(soundEnabled ? "Efek suara aktif" : "Efek suara dimatikan");
+    });
+
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (streakData.lastDate === today) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (streakData.lastDate === yesterday) {
+        streakData.count += 1;
+      } else {
+        streakData.count = 1;
+      }
+      streakData.lastDate = today;
+      localStorage.setItem("shiori_streak", JSON.stringify(streakData));
+    }
 
     function applyVisualPrefs() {
       charTitle.textContent = charName;
-      if (avatarUrl) {
-        avatarBox.style.backgroundImage = `url('${avatarUrl}')`;
-        avatarEmoji.style.display = "none";
-      } else {
-        avatarBox.style.backgroundImage = "";
-        avatarEmoji.style.display = "inline";
-      }
-
       if (wallpaperUrl) {
         chatContainer.style.backgroundImage = `linear-gradient(rgba(15, 17, 23, 0.72), rgba(15, 17, 23, 0.78)), url('${wallpaperUrl}')`;
       } else {
@@ -827,8 +1081,11 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
     }
 
     function getDailyActivityStatus() {
+      if (pomodoroSecondsLeft > 0) {
+        return { label: "online · nemenin kamu fokus belajar", activity: "lagi menemani user fokus belajar (timer Pomodoro aktif)" };
+      }
       const now = new Date();
-      const day = now.getDay(); // 0 = Minggu, 6 = Sabtu
+      const day = now.getDay();
       const hr = now.getHours();
       const isWeekend = (day === 0 || day === 6);
 
@@ -854,15 +1111,30 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         neutral: { emoji: "✨", moodText: "" }
       };
       const chosen = moodMap[currentMood] || moodMap.neutral;
-      avatarEmoji.textContent = chosen.emoji;
+      const chosenImg = moodAvatars[currentMood] || moodAvatars.neutral;
+
+      if (chosenImg) {
+        avatarBox.style.backgroundImage = `url('${chosenImg}')`;
+        avatarEmoji.style.display = "none";
+      } else {
+        avatarBox.style.backgroundImage = "";
+        avatarEmoji.style.display = "inline";
+        avatarEmoji.textContent = chosen.emoji;
+      }
+
       const daily = getDailyActivityStatus();
-      statusText.textContent = chosen.moodText ? `online · ${chosen.moodText}` : daily.label;
+      if (pomodoroSecondsLeft > 0) {
+        statusText.textContent = daily.label;
+      } else {
+        statusText.textContent = chosen.moodText ? `online · ${chosen.moodText}` : daily.label;
+      }
     }
 
     function parseBotTags(rawText) {
       let text = rawText;
       let mood = "neutral";
       let reactToUser = null;
+      let botSticker = null;
 
       const moodMatch = text.match(/^\[(happy|tease|care|shy|sleepy|neutral)\]\s*/i);
       if (moodMatch) {
@@ -876,7 +1148,13 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         text = text.slice(reactMatch[0].length);
       }
 
-      return { cleanText: text.trim(), mood, reactToUser };
+      const stickerMatch = text.match(/\s*\[sticker:([^\]]+)\]\s*$/i);
+      if (stickerMatch) {
+        botSticker = stickerMatch[1].trim();
+        text = text.slice(0, stickerMatch.index);
+      }
+
+      return { cleanText: text.trim(), mood, reactToUser, botSticker };
     }
 
     function formatTime(date = new Date()) {
@@ -905,7 +1183,7 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       const daily = getDailyActivityStatus();
       const level = Math.floor(affinityPoints / 15) + 1;
 
-      let ctx = `\n[KONTEKS WAKTU & AKTIVITAS: Hari ${hari}, pukul ${jam} WIB. Kondisimu sekarang: ${daily.activity}. Level kedekatan: Lv.${level}.]`;
+      let ctx = `\n[KONTEKS WAKTU & AKTIVITAS: Hari ${hari}, pukul ${jam} WIB. Kondisimu sekarang: ${daily.activity}. Level kedekatan: Lv.${level} (streak ${streakData.count} hari).]`;
       if (docsMemory.trim()) {
         ctx += `\n[INGATAN JANGKA PANJANG DARI GOOGLE DOCS - GUNAKAN SECARA NATURAL JIKA RELEVAN]:\n${docsMemory.slice(0, 3500)}`;
       }
@@ -980,7 +1258,7 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       }
     }
 
-    // Preview Bar (Reply Quote or Image)
+    // Preview Bar
     function updatePreviewBar() {
       if (!activeReplyQuote && !pendingImageBase64) {
         previewBar.classList.remove("active");
@@ -1019,16 +1297,16 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         quote = null,
         imageDataUrl = null,
         reaction = null,
-        historyIndex = null,
-        bubbleId = null
+        isSticker = false,
+        historyIndex = null
       } = options;
 
       const row = document.createElement("div");
       row.className = `msg-row ${sender}${isNewGroup ? " new-group" : ""}${reaction ? " has-reaction" : ""}`;
-      if (bubbleId) row.dataset.bubbleId = bubbleId;
+      if (historyIndex !== null) row.dataset.historyIndex = historyIndex;
 
       const bubble = document.createElement("div");
-      bubble.className = "bubble";
+      bubble.className = `bubble${isSticker ? " sticker-mode" : ""}`;
 
       if (quote) {
         const qBox = document.createElement("div");
@@ -1075,27 +1353,22 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         row.appendChild(meta);
       }
 
-      // Single tap -> Reply Quote; Double tap -> Reaction Picker
       let lastTap = 0;
-      row.addEventListener("click", (e) => {
+      row.addEventListener("click", () => {
         const now = Date.now();
         if (now - lastTap < 300 && historyIndex !== null) {
-          // Double tap: buka picker reaksi
           activeReactTargetIdx = historyIndex;
           const rect = bubble.getBoundingClientRect();
           reactionPicker.style.top = Math.max(60, rect.top - 44) + "px";
           reactionPicker.style.left = Math.min(window.innerWidth - 230, Math.max(12, rect.left)) + "px";
           reactionPicker.classList.add("open");
-        } else {
-          // Single tap: kutip pesan untuk dibalas
-          if (text) {
-            activeReplyQuote = {
-              senderName: sender === "user" ? "Kamu" : charName,
-              text: text
-            };
-            updatePreviewBar();
-            msgInput.focus();
-          }
+        } else if (text && !isSticker) {
+          activeReplyQuote = {
+            senderName: sender === "user" ? "Kamu" : charName,
+            text: text
+          };
+          updatePreviewBar();
+          msgInput.focus();
         }
         lastTap = now;
       });
@@ -1123,6 +1396,9 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       if (!e.target.closest("#reaction-picker") && !e.target.closest(".msg-row")) {
         reactionPicker.classList.remove("open");
       }
+      if (!e.target.closest("#sticker-drawer") && !e.target.closest("#sticker-btn")) {
+        stickerDrawer.classList.remove("open");
+      }
     });
 
     function renderAllHistory() {
@@ -1145,16 +1421,29 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
           const parsed = parseBotTags(item.text);
           const parts = parsed.cleanText.split("||").map(p => p.trim()).filter(Boolean);
           parts.forEach((part, pIdx) => {
+            const isLastPart = (pIdx === parts.length - 1) && !parsed.botSticker;
             renderBubble({
               text: part,
               sender: "bot",
               timeStr: item.time,
               isNewGroup: pIdx === 0 && lastSender !== "bot",
-              showTimestamp: pIdx === parts.length - 1,
-              reaction: pIdx === parts.length - 1 ? item.reaction : null,
+              showTimestamp: isLastPart,
+              reaction: isLastPart ? item.reaction : null,
               historyIndex: idx
             });
           });
+          if (parsed.botSticker) {
+            renderBubble({
+              text: parsed.botSticker,
+              sender: "bot",
+              timeStr: item.time,
+              isNewGroup: parts.length === 0 && lastSender !== "bot",
+              showTimestamp: true,
+              isSticker: true,
+              reaction: item.reaction || null,
+              historyIndex: idx
+            });
+          }
           applyMood(parsed.mood);
         } else {
           renderBubble({
@@ -1167,6 +1456,7 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
             quote: item.quote || null,
             imageDataUrl: item.imageDataUrl || null,
             reaction: item.reaction || null,
+            isSticker: !!item.isSticker,
             historyIndex: idx
           });
         }
@@ -1199,6 +1489,127 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
     function sleep(ms) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
+
+    // Push Local Bot Message (tanpa memakan kuota API)
+    async function pushLocalBotMessage(rawTextWithTags) {
+      const now = new Date();
+      const botTime = formatTime(now);
+      const botDateKey = getDateKey(now);
+      const parsed = parseBotTags(rawTextWithTags);
+      applyMood(parsed.mood);
+
+      const bubbles = parsed.cleanText.split("||").map(p => p.trim()).filter(Boolean);
+      const botHistoryIdx = chatHistory.length;
+
+      for (let i = 0; i < bubbles.length; i++) {
+        showTyping();
+        await sleep(500 + Math.min(bubbles[i].length * 20, 900));
+        hideTyping();
+        playSFX("receive");
+        renderBubble({
+          text: bubbles[i],
+          sender: "bot",
+          timeStr: botTime,
+          isNewGroup: i === 0,
+          showTimestamp: i === bubbles.length - 1,
+          historyIndex: botHistoryIdx
+        });
+      }
+
+      chatHistory.push({
+        sender: "bot",
+        text: rawTextWithTags,
+        time: botTime,
+        dateKey: botDateKey,
+        timestampMs: Date.now()
+      });
+      localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
+    }
+
+    // Mini-Game Handler (/suit & /tebak)
+    function handleMiniGameInput(text) {
+      const lower = text.toLowerCase().trim();
+
+      if (lower === "/suit") {
+        activeGame = { type: "suit" };
+        pushLocalBotMessage("[tease] ayooo suit! || ketik pilihanmu: batu, gunting, atau kertas");
+        return true;
+      }
+
+      if (lower === "/tebak") {
+        const secret = Math.floor(Math.random() * 10) + 1;
+        activeGame = { type: "tebak", target: secret, tries: 0 };
+        pushLocalBotMessage("[happy] oke aku udah mikirin satu angka dari 1 sampe 10 || coba tebak angka berapa, kamu punya 3 kesempatan!");
+        return true;
+      }
+
+      if (activeGame?.type === "suit") {
+        if (["batu", "gunting", "kertas"].includes(lower)) {
+          const choices = ["batu", "gunting", "kertas"];
+          const botChoice = choices[Math.floor(Math.random() * 3)];
+          activeGame = null;
+
+          if (lower === botChoice) {
+            pushLocalBotMessage(`[happy] aku juga pilih ${botChoice}! || yah seri, ulang lagi ga? ketik /suit klo mau`);
+          } else if (
+            (lower === "batu" && botChoice === "gunting") ||
+            (lower === "gunting" && botChoice === "kertas") ||
+            (lower === "kertas" && botChoice === "batu")
+          ) {
+            affinityPoints += 3;
+            localStorage.setItem("shiori_affinity", affinityPoints.toString());
+            updateAffinityUI();
+            pushLocalBotMessage(`[shy] ih aku pilih ${botChoice}... || curang ah kamu baca pikiranku ya?! (+3 poin)`);
+          } else {
+            pushLocalBotMessage(`[tease] wlee aku pilih ${botChoice} || menang nih yeee, terlalu gampang ditebak kamu tuh`);
+          }
+          return true;
+        } else {
+          activeGame = null; // Keluar dari mode suit jika user ngobrol biasa
+        }
+      }
+
+      if (activeGame?.type === "tebak") {
+        const guess = parseInt(lower, 10);
+        if (!isNaN(guess) && guess >= 1 && guess <= 10) {
+          activeGame.tries += 1;
+          if (guess === activeGame.target) {
+            activeGame = null;
+            affinityPoints += 4;
+            localStorage.setItem("shiori_affinity", affinityPoints.toString());
+            updateAffinityUI();
+            pushLocalBotMessage(`[happy] beneran ${guess} dong!! || kok bisa langsung nebak sih, hebat juga (+4 poin)`);
+          } else if (activeGame.tries >= 3) {
+            const ans = activeGame.target;
+            activeGame = null;
+            pushLocalBotMessage(`[tease] tetot habis kesempatannya wkwk || angka yg aku pikirin tuh ${ans}`);
+          } else {
+            const hint = guess < activeGame.target ? "kekecilan" : "kegedean";
+            pushLocalBotMessage(`[neutral] masih salah, ${hint} dikit || sisa ${3 - activeGame.tries}x tebak lagi`);
+          }
+          return true;
+        } else {
+          activeGame = null;
+        }
+      }
+
+      return false;
+    }
+
+    // Sticker Drawer
+    document.getElementById("sticker-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      stickerDrawer.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".sticker-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const emoji = btn.dataset.emojiRender || btn.dataset.sticker;
+        const desc = btn.dataset.desc;
+        stickerDrawer.classList.remove("open");
+        sendMessage({ stickerEmoji: emoji, stickerDesc: desc });
+      });
+    });
 
     // Compress Image before sending
     document.getElementById("attach-btn").addEventListener("click", () => {
@@ -1253,11 +1664,15 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       return data;
     }
 
-    async function sendMessage() {
-      const rawText = msgInput.value.trim();
+    async function sendMessage(stickerPayload = null) {
+      const isStickerMsg = !!stickerPayload;
+      const rawText = isStickerMsg ? stickerPayload.stickerEmoji : msgInput.value.trim();
       if ((!rawText && !pendingImageBase64) || isGenerating) return;
 
-      if (!apiKey) {
+      lastInteractionTime = Date.now();
+      updateStreak();
+
+      if (!apiKey && !isStickerMsg && !rawText.startsWith("/")) {
         alert("Tempel dulu Gemini API Key kamu di ikon pengaturan (⚙️) kanan atas.");
         settingsModal.classList.add("open");
         return;
@@ -1265,8 +1680,10 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
 
       isGenerating = true;
       sendBtn.disabled = true;
-      msgInput.value = "";
-      msgInput.style.height = "auto";
+      if (!isStickerMsg) {
+        msgInput.value = "";
+        msgInput.style.height = "auto";
+      }
 
       const quoteToSend = activeReplyQuote ? { ...activeReplyQuote } : null;
       const imgB64ToSend = pendingImageBase64;
@@ -1282,7 +1699,6 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       const userTime = formatTime(now);
       const todayKey = getDateKey(now);
 
-      // Tambah pembatas tanggal jika hari berganti
       const lastItem = chatHistory[chatHistory.length - 1];
       if (!lastItem || (lastItem.dateKey && lastItem.dateKey !== todayKey)) {
         const div = document.createElement("div");
@@ -1299,29 +1715,46 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         timeStr: userTime,
         isNewGroup: prevSender !== "user",
         showTimestamp: true,
-        isRead: false, // Mulai dari centang abu-abu
+        isRead: false,
         quote: quoteToSend,
         imageDataUrl: imgDataUrl,
+        isSticker: isStickerMsg,
         historyIndex: userMsgIndex
       });
+
+      playSFX("send");
 
       chatHistory.push({
         sender: "user",
         text: rawText,
+        aiHintText: isStickerMsg ? `[User mengirim stiker ${stickerPayload.stickerEmoji} (${stickerPayload.stickerDesc})]` : null,
         time: userTime,
         dateKey: todayKey,
+        timestampMs: Date.now(),
         isRead: false,
         quote: quoteToSend,
-        imageDataUrl: imgDataUrl
+        imageDataUrl: imgDataUrl,
+        isSticker: isStickerMsg
       });
       localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
 
-      // Tambah poin kedekatan
       affinityPoints += 1;
       localStorage.setItem("shiori_affinity", affinityPoints.toString());
       updateAffinityUI();
 
-      // Simulasi jeda baca alami (centang abu -> centang biru -> mengetik)
+      // Cek apakah ini perintah mini-game lokal (/suit atau /tebak)
+      if (!isStickerMsg && !imgB64ToSend && handleMiniGameInput(rawText)) {
+        const tickEl = rowEl.querySelector(".read-ticks");
+        if (tickEl) tickEl.classList.add("read");
+        chatHistory[userMsgIndex].isRead = true;
+        localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
+        isGenerating = false;
+        sendBtn.disabled = false;
+        msgInput.focus();
+        return;
+      }
+
+      // Simulasi jeda baca alami
       await sleep(550 + Math.random() * 450);
       const tickEl = rowEl.querySelector(".read-ticks");
       if (tickEl) tickEl.classList.add("read");
@@ -1331,13 +1764,12 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       showTyping();
 
       try {
-        // Susun riwayat 22 pesan terakhir
         const sliceStart = Math.max(0, chatHistory.length - 22);
         const recentHistory = chatHistory.slice(sliceStart).map((msg, i) => {
           const isCurrentLast = (sliceStart + i === userMsgIndex);
           const parts = [];
 
-          let composedText = msg.text || "";
+          let composedText = msg.aiHintText || msg.text || "";
           if (msg.quote) {
             composedText = `[Membalas pesan "${msg.quote.text}"] ${composedText}`;
           }
@@ -1398,7 +1830,6 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
         const parsed = parseBotTags(replyText);
         applyMood(parsed.mood);
 
-        // Jika Shiori memberi reaksi emoji pada pesan user
         if (parsed.reactToUser) {
           chatHistory[userMsgIndex].reaction = parsed.reactToUser;
           localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
@@ -1422,12 +1853,30 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
             await sleep(delay);
             hideTyping();
           }
+          playSFX("receive");
+          const isFinalBubble = (i === bubbles.length - 1) && !parsed.botSticker;
           renderBubble({
             text: bubbles[i],
             sender: "bot",
             timeStr: botTime,
             isNewGroup: i === 0,
-            showTimestamp: i === bubbles.length - 1,
+            showTimestamp: isFinalBubble,
+            historyIndex: botHistoryIdx
+          });
+        }
+
+        if (parsed.botSticker) {
+          showTyping();
+          await sleep(450);
+          hideTyping();
+          playSFX("receive");
+          renderBubble({
+            text: parsed.botSticker,
+            sender: "bot",
+            timeStr: botTime,
+            isNewGroup: bubbles.length === 0,
+            showTimestamp: true,
+            isSticker: true,
             historyIndex: botHistoryIdx
           });
         }
@@ -1436,9 +1885,11 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
           sender: "bot",
           text: replyText,
           time: botTime,
-          dateKey: botDateKey
+          dateKey: botDateKey,
+          timestampMs: Date.now()
         });
         localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
+        lastInteractionTime = Date.now();
 
         // Auto-Memorize ke Google Docs setiap 16 pesan
         msgsSinceLastAutoSave += 2;
@@ -1464,8 +1915,108 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       }
     }
 
+    // Pomodoro Focus Timer (25 Menit)
+    pomodoroBtn.addEventListener("click", () => {
+      if (pomodoroInterval) {
+        clearInterval(pomodoroInterval);
+        pomodoroInterval = null;
+        pomodoroSecondsLeft = 0;
+        pomodoroBtn.classList.remove("active-pill");
+        pomodoroBtn.textContent = "⏱️";
+        applyMood(currentMood);
+        showToast("Timer fokus dihentikan");
+        return;
+      }
+
+      pomodoroSecondsLeft = 25 * 60;
+      pomodoroBtn.classList.add("active-pill");
+      applyMood(currentMood);
+      pushLocalBotMessage("[care] oke mode fokus 25 menit mulai! || aku tungguin di sini, semangat belajarnya");
+
+      pomodoroInterval = setInterval(() => {
+        pomodoroSecondsLeft -= 1;
+        const m = String(Math.floor(pomodoroSecondsLeft / 60)).padStart(2, "0");
+        const s = String(pomodoroSecondsLeft % 60).padStart(2, "0");
+        pomodoroBtn.textContent = `⏱️ ${m}:${s}`;
+
+        if (pomodoroSecondsLeft <= 0) {
+          clearInterval(pomodoroInterval);
+          pomodoroInterval = null;
+          pomodoroBtn.classList.remove("active-pill");
+          pomodoroBtn.textContent = "⏱️";
+          applyMood("happy");
+          affinityPoints += 5;
+          localStorage.setItem("shiori_affinity", affinityPoints.toString());
+          updateAffinityUI();
+          pushLocalBotMessage("[happy] ting! 25 menit udah beres!! || istirahat dulu bentar, minum air putih sana (+5 poin)");
+        }
+      }, 1000);
+    });
+
+    // Search History
+    const searchBar = document.getElementById("search-bar");
+    const searchInput = document.getElementById("search-input");
+    const searchCount = document.getElementById("search-count");
+
+    document.getElementById("search-btn").addEventListener("click", () => {
+      searchBar.classList.toggle("open");
+      if (searchBar.classList.contains("open")) {
+        searchInput.focus();
+      } else {
+        searchInput.value = "";
+        document.querySelectorAll(".highlight-match").forEach(el => el.classList.remove("highlight-match"));
+      }
+    });
+
+    document.getElementById("close-search-btn").addEventListener("click", () => {
+      searchBar.classList.remove("open");
+      searchInput.value = "";
+      document.querySelectorAll(".highlight-match").forEach(el => el.classList.remove("highlight-match"));
+    });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = document.querySelectorAll(".msg-row");
+      let matches = [];
+      rows.forEach(r => {
+        r.classList.remove("highlight-match");
+        if (q && r.textContent.toLowerCase().includes(q)) {
+          r.classList.add("highlight-match");
+          matches.push(r);
+        }
+      });
+      searchCount.textContent = `${matches.length} hasil`;
+      if (matches.length > 0) {
+        matches[matches.length - 1].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    // Profile & Docs Drawer Modal
+    affinityBadge.addEventListener("click", () => {
+      const level = Math.floor(affinityPoints / 15) + 1;
+      document.getElementById("profile-modal-title").textContent = `Kartu Kedekatan · ${charName}`;
+      document.getElementById("stat-level").textContent = `Lv.${level}`;
+      document.getElementById("stat-points").textContent = affinityPoints;
+      document.getElementById("stat-streak").textContent = `${streakData.count} Hari`;
+      document.getElementById("docs-preview-content").textContent = docsMemory.trim() || "Belum ada catatan dari Google Docs (pastikan URL Apps Script sudah terhubung).";
+      profileModal.classList.add("open");
+    });
+
+    document.getElementById("close-profile").addEventListener("click", () => {
+      profileModal.classList.remove("open");
+    });
+
+    document.getElementById("clear-from-profile").addEventListener("click", () => {
+      if (confirm("Hapus semua riwayat obrolan di layar ini? (Catatan di Google Docs tetap aman)")) {
+        chatHistory = [];
+        localStorage.removeItem("shiori_chat_history");
+        chatContainer.innerHTML = "";
+        profileModal.classList.remove("open");
+      }
+    });
+
     // Event Listeners
-    sendBtn.addEventListener("click", sendMessage);
+    sendBtn.addEventListener("click", () => sendMessage());
 
     msgInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -1475,6 +2026,7 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
     });
 
     msgInput.addEventListener("input", () => {
+      lastInteractionTime = Date.now();
       msgInput.style.height = "auto";
       msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
     });
@@ -1487,7 +2039,12 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       document.getElementById("input-key").value = apiKey;
       document.getElementById("input-key-backup").value = backupApiKey;
       document.getElementById("input-docs-url").value = docsUrl;
-      document.getElementById("input-avatar-url").value = avatarUrl;
+      document.getElementById("input-av-default").value = moodAvatars.neutral || "";
+      document.getElementById("input-av-happy").value = moodAvatars.happy || "";
+      document.getElementById("input-av-tease").value = moodAvatars.tease || "";
+      document.getElementById("input-av-care").value = moodAvatars.care || "";
+      document.getElementById("input-av-shy").value = moodAvatars.shy || "";
+      document.getElementById("input-av-sleepy").value = moodAvatars.sleepy || "";
       document.getElementById("input-wallpaper-url").value = wallpaperUrl;
       document.getElementById("input-prompt").value = systemPrompt;
       settingsModal.classList.add("open");
@@ -1502,7 +2059,14 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       apiKey = document.getElementById("input-key").value.trim();
       backupApiKey = document.getElementById("input-key-backup").value.trim();
       docsUrl = document.getElementById("input-docs-url").value.trim();
-      avatarUrl = document.getElementById("input-avatar-url").value.trim();
+      moodAvatars = {
+        neutral: document.getElementById("input-av-default").value.trim(),
+        happy: document.getElementById("input-av-happy").value.trim(),
+        tease: document.getElementById("input-av-tease").value.trim(),
+        care: document.getElementById("input-av-care").value.trim(),
+        shy: document.getElementById("input-av-shy").value.trim(),
+        sleepy: document.getElementById("input-av-sleepy").value.trim()
+      };
       wallpaperUrl = document.getElementById("input-wallpaper-url").value.trim();
       systemPrompt = document.getElementById("input-prompt").value.trim() || DEFAULT_PROMPT;
 
@@ -1510,7 +2074,7 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       localStorage.setItem("shiori_api_key", apiKey);
       localStorage.setItem("shiori_api_key_backup", backupApiKey);
       localStorage.setItem("shiori_docs_url", docsUrl);
-      localStorage.setItem("shiori_avatar_url", avatarUrl);
+      localStorage.setItem("shiori_mood_avatars", JSON.stringify(moodAvatars));
       localStorage.setItem("shiori_wallpaper_url", wallpaperUrl);
       localStorage.setItem("shiori_sys_prompt", systemPrompt);
 
@@ -1520,25 +2084,18 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       if (docsUrl) fetchDocsMemory(false);
     });
 
-    document.getElementById("clear-btn").addEventListener("click", () => {
-      if (confirm("Hapus semua riwayat obrolan di layar ini? (Catatan di Google Docs tetap aman)")) {
-        chatHistory = [];
-        localStorage.removeItem("shiori_chat_history");
-        chatContainer.innerHTML = "";
-      }
-    });
-
-    // Export & Import JSON Backup (ringan tanpa base64 foto agar file tetap kecil)
+    // Export & Import JSON Backup
     document.getElementById("export-btn").addEventListener("click", () => {
       const cleanHistoryForExport = chatHistory.map(({ imageDataUrl, ...rest }) => rest);
       const backupData = {
         charName,
         docsUrl,
-        avatarUrl,
+        moodAvatars,
         wallpaperUrl,
         systemPrompt,
         chatHistory: cleanHistoryForExport,
-        affinityPoints
+        affinityPoints,
+        streakData
       };
       const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1569,6 +2126,10 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
             localStorage.setItem("shiori_affinity", affinityPoints.toString());
             updateAffinityUI();
           }
+          if (imported.streakData) {
+            streakData = imported.streakData;
+            localStorage.setItem("shiori_streak", JSON.stringify(streakData));
+          }
           if (imported.systemPrompt) {
             systemPrompt = imported.systemPrompt;
             localStorage.setItem("shiori_sys_prompt", systemPrompt);
@@ -1577,9 +2138,9 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
             docsUrl = imported.docsUrl;
             localStorage.setItem("shiori_docs_url", docsUrl);
           }
-          if (imported.avatarUrl !== undefined) {
-            avatarUrl = imported.avatarUrl;
-            localStorage.setItem("shiori_avatar_url", avatarUrl);
+          if (imported.moodAvatars) {
+            moodAvatars = imported.moodAvatars;
+            localStorage.setItem("shiori_mood_avatars", JSON.stringify(moodAvatars));
           }
           if (imported.wallpaperUrl !== undefined) {
             wallpaperUrl = imported.wallpaperUrl;
@@ -1596,30 +2157,56 @@ Shiori: [happy] samaaa, dari tadi cuma scroll2 gajelas || kamu lagi di kamar apa
       reader.readAsText(file);
     });
 
+    // Idle Initiative Ping (Jika diam > 6 menit saat tab terbuka)
+    setInterval(() => {
+      if (isGenerating || hasSentIdlePingThisSession || chatHistory.length === 0) return;
+      const idleMs = Date.now() - lastInteractionTime;
+      if (idleMs > 6 * 60 * 1000) {
+        hasSentIdlePingThisSession = true;
+        const hr = new Date().getHours();
+        const idleLines = hr >= 22 || hr < 5
+          ? ["[sleepy] heh ketiduran ya?? || jangan lupa matiin layar klo udah ngantuk"]
+          : ["[tease] kok ngilang tiba2 || lagi sibuk apaan sih", "[happy] gabut nihhh || masih di situ ga?"];
+        const pick = idleLines[Math.floor(Math.random() * idleLines.length)];
+        pushLocalBotMessage(pick);
+      }
+    }, 30000);
+
     // Init
+    updateSoundUI();
+    updateStreak();
     applyVisualPrefs();
     updateAffinityUI();
     applyMood("happy");
     renderAllHistory();
     if (docsUrl) fetchDocsMemory(true);
 
-    // Sapaan otomatis jika chat masih kosong
+    // Sapaan otomatis jika chat masih kosong atau lama tidak dibuka (> 4 jam)
+    const nowInit = new Date();
+    const hrInit = nowInit.getHours();
     if (chatHistory.length === 0) {
-      const now = new Date();
-      const hr = now.getHours();
       let opener = "[happy] halooo || lg sibuk ga?";
-      if (hr >= 0 && hr < 5) opener = "[sleepy] heh belum tidur jam segini? || ngapain masih melek";
-      else if (hr >= 5 && hr < 11) opener = "[happy] pagiii || jangan lupa sarapan ya sebelum mulai aktivitas";
-      else if (hr >= 18) opener = "[care] malemmm || hari ini gimana, aman?";
+      if (hrInit >= 0 && hrInit < 5) opener = "[sleepy] heh belum tidur jam segini? || ngapain masih melek";
+      else if (hrInit >= 5 && hrInit < 11) opener = "[happy] pagiii || jangan lupa sarapan ya sebelum mulai aktivitas";
+      else if (hrInit >= 18) opener = "[care] malemmm || hari ini gimana, aman?";
 
       chatHistory.push({
         sender: "bot",
         text: opener,
-        time: formatTime(now),
-        dateKey: getDateKey(now)
+        time: formatTime(nowInit),
+        dateKey: getDateKey(nowInit),
+        timestampMs: Date.now()
       });
       localStorage.setItem("shiori_chat_history", JSON.stringify(chatHistory));
       renderAllHistory();
+    } else {
+      const lastMsg = chatHistory[chatHistory.length - 1];
+      if (lastMsg.timestampMs && (Date.now() - lastMsg.timestampMs > 4 * 3600 * 1000)) {
+        const comebackMsg = hrInit >= 22 || hrInit < 5
+          ? "[care] tumben baru nongol jam segini || abis ngapain aja seharian?"
+          : "[happy] eh akhirnya nongol juga || gimana hari ini?";
+        setTimeout(() => pushLocalBotMessage(comebackMsg), 900);
+      }
     }
   </script>
 </body>
